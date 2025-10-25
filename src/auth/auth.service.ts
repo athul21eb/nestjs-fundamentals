@@ -7,7 +7,6 @@ import { UsersService } from 'src/users/users.service';
 export class AuthService {
   constructor(private readonly userService: UsersService) {}
 
-  
   async register(registerDto: RegisterDto) {
     const { email, name, password } = registerDto;
 
@@ -27,6 +26,6 @@ export class AuthService {
       password: hashedPassword,
     });
 
-    return 'user created';
+    return user;
   }
 }

@@ -5,5 +5,9 @@ export default () => ({
   },
   jwt:{
     secret:process.env.JWT_SECRET
+  },
+  redis:{
+    port:process.env.REDIS_PORT,
+    host:process.env.REDIS_HOST
   }
 });
