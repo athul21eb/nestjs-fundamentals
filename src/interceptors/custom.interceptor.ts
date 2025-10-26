@@ -14,7 +14,7 @@ export class  CustomInterceptor implements NestInterceptor{
 
     const request = context.switchToHttp().getRequest<Request>()
      console.log(request.originalUrl)
-     request.headers["accept-language"] = 'fr'
+    //  request.headers["accept-language"] = 'fr'
 
 
      return  next.handle().pipe(map((data)=>({data,timestamp:new Date()})))

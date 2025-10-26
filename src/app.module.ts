@@ -24,7 +24,7 @@ import { createClient } from 'redis';
     ConfigModule.forRoot({
       load: [configuration],
       cache: true,
-      // isGlobal:true
+      isGlobal:true
     }),
     CacheModule.register({
       isGlobal: true,

@@ -1,5 +1,8 @@
 import { CACHE_MANAGER, CacheInterceptor, CacheKey, CacheTTL } from '@nestjs/cache-manager';
-import { Controller, Get, Inject, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Inject, UseGuards, UseInterceptors } from '@nestjs/common';
+import { Roles } from 'src/decorators/Role.decorator';
+import { AuthenticationGuard } from 'src/guards/authencation.guard';
+import { AuthourazationGuard } from 'src/guards/authourization.guard';
 
 import { UsersService } from 'src/users/users.service';
 @UseInterceptors(CacheInterceptor)
@@ -7,8 +10,10 @@ import { UsersService } from 'src/users/users.service';
 export class UsersController {
   constructor(private readonly usersService: UsersService,) {}
 
-  // @CacheTTL(60*1000)
+  @Roles(['admin'])
+  @UseGuards(AuthenticationGuard,AuthourazationGuard)
   @CacheKey("ALLUSERS")
+  // @CacheTTL(60*1000)
   @Get()
   findAll() {
      console.log('Running controller...');
